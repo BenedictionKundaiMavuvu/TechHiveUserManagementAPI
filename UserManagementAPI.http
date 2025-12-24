@@ -1,0 +1,34 @@
+# Set host and token variables
+@host = http://localhost:5290
+@baseUrl = {{host}}/api
+@token = benToken
+
+### Get all users
+GET {{baseUrl}}/users
+
+### Get user by ID
+GET {{baseUrl}}/users/2
+
+### Create a new user (requires Bearer token)
+POST {{baseUrl}}/users
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Kundai Mavuvu",
+  "email": "kundai@techhive.com"
+}
+
+### Update existing user (requires Bearer token)
+PUT {{baseUrl}}/users/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Ben Mavuvu Updated",
+  "email": "ben.updated@techhive.com"
+}
+
+### Delete a user (requires Bearer token)
+DELETE {{baseUrl}}/users/4
+Authorization: Bearer {{token}}
